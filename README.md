@@ -1,33 +1,36 @@
-# Custom Song Order — BARAYAHU
+# Harbor Song Collective
 
-Order page for custom songs ($25 Event Song · $100 Full Hit).  
-**Live URL:** https://api.uable.store/songs
+Independent custom song studio — public order page.  
+No personal branding on the customer-facing site.
 
-## Stack
+## Live site
 
-- Static HTML/CSS/JS
-- Stripe Checkout via Apex API (`POST /api/songs/checkout`)
-- Orders email **hempstar777@yahoo.ca** on payment (Stripe webhook)
+Deploy to Netlify (recommended — neutral URL):
 
-## Local preview
-
-Open `index.html` in a browser, or:
-
-```bash
-npx serve .
+```
+https://harborsongcollective.netlify.app
 ```
 
-Checkout only works against the live API (CORS enabled).
+## GitHub
 
-## Deploy
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/create-github-repo.ps1
+```
 
-Production is hosted on **api.uable.store** (see `api-uable-store` repo, `/songs` route).  
-Optional Netlify mirror: run `scripts/deploy-netlify.ps1` after `netlify login`.
+## Netlify deploy
+
+```powershell
+npx netlify login
+powershell -ExecutionPolicy Bypass -File scripts/deploy-netlify.ps1
+```
+
+Set in Netlify → Site settings → Environment variables:
+
+- `STRIPE_SECRET_KEY` — your Stripe secret (server only)
+- `MERCHANT_EMAIL` — where order notifications go (not shown on the public page)
 
 ## Share link
 
-No custom domain required. Share:
+Use the Netlify URL in bios and ads. No custom domain required.
 
-```
-https://api.uable.store/songs
-```
+Stripe checkout shows **Harbor Song Collective** as the merchant product name.

@@ -56,14 +56,14 @@ exports.handler = async (event) => {
 
   const isHit = tier === "hit";
   const amount = isHit ? 10000 : 2500;
-  const productName = isHit ? "Full Hit / Banger" : "Event Song";
+  const productName = isHit ? "Studio Production" : "Moment Song";
 
   const host =
     event.headers.origin ||
     (event.headers.referer || "").replace(/\/$/, "") ||
     process.env.URL ||
     process.env.DEPLOY_URL ||
-    "https://barayahu-songs.netlify.app";
+    "https://harborsongcollective.netlify.app";
 
   const stripe = new Stripe(secret);
 
@@ -77,7 +77,7 @@ exports.handler = async (event) => {
             currency: "usd",
             unit_amount: amount,
             product_data: {
-              name: `Custom Song — ${productName}`,
+              name: `Harbor Song Collective — ${productName}`,
               description: `${occasion} for ${recipient}`.slice(0, 500),
             },
           },

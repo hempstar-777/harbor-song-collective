@@ -3,54 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Custom Song Order — BARAYAHU</title>
-  <meta name="description" content="Order a custom song for birthdays, weddings, dedications, or a full hit. $25–$100. Secure Stripe checkout. Delivery in 24–48 hours.">
-  <meta property="og:title" content="Order a Custom Song — BARAYAHU">
-  <meta property="og:description" content="Birthday, wedding, hype track, or full banger. Pay securely. Your song delivered by email in 24–48 hours.">
-  <meta property="og:url" content="https://api.uable.store/songs">
+  <title>Harbor Song Collective — Custom Songs</title>
+  <meta name="description" content="Harbor Song Collective writes custom songs for birthdays, weddings, dedications, and milestones. From $25. Delivered to your inbox in 24–48 hours.">
+  <meta property="og:title" content="Harbor Song Collective — Songs for Your People">
+  <meta property="og:description" content="A small studio team crafting personal songs for life's moments. Event songs from $25 · Full productions from $100.">
+  <meta property="og:url" content="https://harborsongcollective.netlify.app">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Custom Song Order — BARAYAHU">
-  <meta name="twitter:description" content="$25 event songs · $100 full hits. Order now.">
+  <meta name="twitter:title" content="Harbor Song Collective">
+  <meta name="twitter:description" content="Custom songs for birthdays, love, loss, and celebration. Order online.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080808;
-      --card: #121212;
-      --border: #2a2a2a;
-      --gold: #f5c518;
-      --gold-dim: rgba(245, 197, 24, 0.15);
-      --text: #f2f2f2;
-      --muted: #888;
+      --bg: #0f1419;
+      --card: #161d26;
+      --border: #2a3544;
+      --accent: #c9a87c;
+      --accent-soft: rgba(201, 168, 124, 0.12);
+      --text: #eef2f6;
+      --muted: #8b9aab;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      font-family: 'DM Sans', 'Segoe UI', sans-serif;
       background: var(--bg);
+      background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 168, 124, 0.08), transparent);
       color: var(--text);
       min-height: 100vh;
       padding: 32px 16px 48px;
     }
     .wrap { max-width: 560px; margin: 0 auto; }
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 6vw, 36px);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .brand-tag {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 0.04em;
+    }
     .badge {
       display: inline-block;
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 3px;
+      font-weight: 600;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--gold-dim);
-      background: var(--gold-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent-soft);
+      background: var(--accent-soft);
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
     }
-    h1 { font-size: clamp(26px, 5vw, 34px); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
-    .sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(26px, 5vw, 32px); font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
     .tiers { display: grid; gap: 12px; margin-bottom: 28px; }
     .tier {
-      border: 2px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
       cursor: pointer;
@@ -60,22 +78,23 @@
       gap: 4px 12px;
       align-items: center;
     }
-    .tier:hover { border-color: #444; }
-    .tier.selected { border-color: var(--gold); background: var(--gold-dim); }
-    .tier-name { font-weight: 700; font-size: 16px; }
-    .tier-desc { grid-column: 1; color: var(--muted); font-size: 13px; }
-    .tier-price { font-size: 26px; font-weight: 800; color: var(--gold); }
+    .tier:hover { border-color: #3d4d61; }
+    .tier.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .tier-name { font-weight: 600; font-size: 15px; }
+    .tier-desc { grid-column: 1; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .tier-price { font-size: 24px; font-weight: 600; color: var(--accent); }
     label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
-      color: #aaa;
-      letter-spacing: 0.5px;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
       margin: 18px 0 8px;
     }
     input, select, textarea {
       width: 100%;
-      background: #1a1a1a;
+      background: #1a222d;
       border: 1px solid var(--border);
       border-radius: 10px;
       color: var(--text);
@@ -84,90 +103,104 @@
       font-family: inherit;
       outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-    textarea { min-height: 88px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 96px; resize: vertical; }
     .btn {
       width: 100%;
       margin-top: 24px;
-      background: var(--gold);
-      color: #0a0a0a;
-      font-size: 16px;
-      font-weight: 800;
-      padding: 17px;
+      background: var(--accent);
+      color: #0f1419;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
+      transition: opacity 0.2s;
     }
-    .btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+    .btn:hover:not(:disabled) { opacity: 0.9; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .note { text-align: center; color: #555; font-size: 12px; margin-top: 14px; }
-    .err { color: #ff6b6b; font-size: 13px; margin-top: 10px; display: none; }
+    .note { text-align: center; color: #5c6b7a; font-size: 12px; margin-top: 14px; line-height: 1.5; }
+    .err { color: #e88; font-size: 13px; margin-top: 10px; display: none; }
     .success { display: none; text-align: center; padding: 40px 0; }
-    .success h2 { font-size: 24px; margin: 16px 0 10px; }
-    .success p { color: var(--muted); line-height: 1.6; }
+    .success h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; margin: 16px 0 10px; }
+    .success p { color: var(--muted); line-height: 1.65; font-size: 15px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 36px 28px;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 11px;
+      color: #4a5866;
+      letter-spacing: 0.03em;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="brand">
+      <div class="brand-name">Harbor Song Collective</div>
+      <div class="brand-tag">Custom songs · Written for real moments</div>
+    </div>
+
     <div class="card" id="mainCard">
       <div id="orderForm">
-        <div class="badge">Custom Music</div>
-        <h1>Order a song made for your moment</h1>
-        <p class="sub">Birthday, wedding, hype track, or a full hit — pay securely, get your song by email within 24–48 hours.</p>
+        <div class="badge">Commission a song</div>
+        <h1>Tell us the story. We write the song.</h1>
+        <p class="sub">Our writers turn your memories into something you can play, share, and keep. Birthdays, weddings, tributes, team anthems — or a track built to hit hard.</p>
 
         <div class="tiers">
-          <div class="tier selected" data-tier="event" data-label="$25 Event Song">
-            <span class="tier-name">Event Song</span>
+          <div class="tier selected" data-tier="event">
+            <span class="tier-name">Moment Song</span>
             <span class="tier-price">$25</span>
-            <span class="tier-desc">Birthday, anniversary, dedication, apology — one custom track.</span>
+            <span class="tier-desc">One custom track for a specific person or occasion — heartfelt, personal, ready to share.</span>
           </div>
-          <div class="tier" data-tier="hit" data-label="$100 Hit">
-            <span class="tier-name">Full Hit / Banger</span>
+          <div class="tier" data-tier="hit">
+            <span class="tier-name">Studio Production</span>
             <span class="tier-price">$100</span>
-            <span class="tier-desc">Premium production — chorus-ready, full energy, radio-style punch.</span>
+            <span class="tier-desc">Full-energy production — chorus-forward, polished, built to feel like a real release.</span>
           </div>
         </div>
 
         <label>Occasion</label>
         <select id="occasion">
-          <option value="">— Select —</option>
+          <option value="">Select occasion</option>
           <option>Birthday</option>
           <option>Wedding</option>
           <option>Anniversary</option>
-          <option>Hype / Motivation</option>
+          <option>Memorial / Tribute</option>
+          <option>Team / Brand</option>
           <option>Dedication</option>
-          <option>Apology</option>
           <option>Just because</option>
           <option>Other</option>
         </select>
 
         <label>Who is this for?</label>
-        <input type="text" id="recipient" placeholder="e.g. My sister Maya, my team, myself…" />
+        <input type="text" id="recipient" placeholder="Name, couple, team, or group" />
 
-        <label>Mood &amp; details (names, inside jokes, vibe)</label>
-        <textarea id="notes" placeholder="Upbeat and loving — mention our trip to Miami…"></textarea>
+        <label>Story &amp; details</label>
+        <textarea id="notes" placeholder="Share the mood, memories, names to include, inside references — the more you give us, the more personal the song."></textarea>
 
-        <label>Your email (we send the finished song here)</label>
-        <input type="email" id="clientEmail" placeholder="you@email.com" required />
+        <label>Your email</label>
+        <input type="email" id="clientEmail" placeholder="Where we deliver your finished song" required />
 
         <div class="err" id="errorMsg"></div>
-        <button class="btn" id="payBtn" type="button">Pay $25 &amp; Order</button>
-        <p class="note">Secure checkout via Stripe · Questions? hempstar777@yahoo.ca</p>
+        <button class="btn" id="payBtn" type="button">Continue to secure checkout</button>
+        <p class="note">Secure payment via Stripe.<br>Delivery within 24–48 hours to the email above.<br>Questions? Reply to your order confirmation — we read every one.</p>
       </div>
 
       <div class="success" id="successScreen">
-        <div style="font-size: 56px">🎵</div>
-        <h2>Payment received!</h2>
-        <p>Your custom song is in the queue.<br>Watch your inbox — delivery within <strong>24–48 hours</strong>.<br><br>Thank you.</p>
+        <div style="font-size: 48px; opacity: 0.9">♪</div>
+        <h2>You're in the queue</h2>
+        <p>Payment confirmed. Our writers have your brief.<br>Your song arrives at your inbox within <strong>24–48 hours</strong>.<br><br>Thank you for trusting us with your story.</p>
       </div>
     </div>
+
+    <p class="footer">Harbor Song Collective · Independent song studio</p>
   </div>
 
   <script src="config.js"></script>
@@ -182,7 +215,9 @@
         tiers.forEach(function (t) { t.classList.remove('selected'); });
         el.classList.add('selected');
         selectedTier = el.dataset.tier;
-        payBtn.textContent = selectedTier === 'hit' ? 'Pay $100 & Order' : 'Pay $25 & Order';
+        payBtn.textContent = selectedTier === 'hit'
+          ? 'Continue to checkout · $100'
+          : 'Continue to checkout · $25';
       });
     });
 
@@ -199,7 +234,7 @@
       const email = document.getElementById('clientEmail').value.trim();
 
       if (!occasion || !recipient || !email) {
-        showError('Please fill in occasion, who it\'s for, and your email.');
+        showError('Please complete occasion, recipient, and email.');
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -210,17 +245,11 @@
       payBtn.disabled = true;
       payBtn.textContent = 'Opening secure checkout…';
 
-      const payload = {
-        tier: selectedTier,
-        occasion,
-        recipient,
-        notes,
-        email,
-      };
+      const payload = { tier: selectedTier, occasion, recipient, notes, email };
 
       try {
         const fnUrl = (window.SONG_CONFIG && window.SONG_CONFIG.checkoutFunctionUrl)
-          || 'https://api.uable.store/api/songs/checkout';
+          || '/.netlify/functions/create-checkout';
         const res = await fetch(fnUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -228,12 +257,14 @@
         });
         const data = await res.json();
         if (!res.ok || !data.url) {
-          throw new Error(data.error || 'Checkout could not start. Check SETUP.md — Stripe keys must be configured.');
+          throw new Error(data.error || 'Checkout unavailable. Please try again shortly.');
         }
         window.location.href = data.url;
       } catch (e) {
         payBtn.disabled = false;
-        payBtn.textContent = selectedTier === 'hit' ? 'Pay $100 & Order' : 'Pay $25 & Order';
+        payBtn.textContent = selectedTier === 'hit'
+          ? 'Continue to checkout · $100'
+          : 'Continue to checkout · $25';
         showError(e.message || String(e));
       }
     }

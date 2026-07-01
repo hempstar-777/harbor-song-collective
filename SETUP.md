@@ -1,90 +1,48 @@
-# Custom Song Order Page — Setup (5 steps)
+# Harbor Song Collective — Setup
 
-Order page for **BARAYAHU** — $25 Event Song · $100 Full Hit  
-Merchant email: **hempstar777@yahoo.ca**
+Custom song order page. Public brand: **Harbor Song Collective** (no personal names on the site).
 
----
+## Prices
 
-## Step 1 — Stripe products (one time)
+- **Moment Song** — $25  
+- **Studio Production** — $100  
 
-1. Log in to [Stripe Dashboard](https://dashboard.stripe.com)
-2. **Products → Add product**
-   - **Event Song** — $25 USD — one-time payment → copy **Price ID** (`price_...`)
-   - **Full Hit** — $100 USD — one-time payment → copy **Price ID** (`price_...`)
-3. **Developers → API keys** — copy:
-   - Publishable key `pk_live_...`
-   - Secret key `sk_live_...` (never put in HTML)
+Order notifications go to your private merchant email (set in Netlify env only).
 
----
+## 1. GitHub
 
-## Step 2 — Deploy to Netlify (free)
+```powershell
+gh auth login
+powershell -ExecutionPolicy Bypass -File scripts/create-github-repo.ps1
+```
 
-1. Go to [app.netlify.com](https://app.netlify.com) → **Add new site → Deploy manually**
-2. Drag the entire `SongOrderPage` folder onto the page
-3. Site Settings → **Environment variables** → add:
+## 2. Netlify
+
+```powershell
+npx netlify login
+powershell -ExecutionPolicy Bypass -File scripts/deploy-netlify.ps1
+```
+
+Site settings → **Environment variables**:
 
 | Variable | Value |
 |----------|--------|
-| `STRIPE_SECRET_KEY` | `sk_live_...` from vault |
-| `STRIPE_PRICE_EVENT` | `price_...` for $25 |
-| `STRIPE_PRICE_HIT` | `price_...` for $100 |
-| `MERCHANT_EMAIL` | `hempstar777@yahoo.ca` |
+| `STRIPE_SECRET_KEY` | `sk_live_...` (server only) |
+| `MERCHANT_EMAIL` | your private inbox for order alerts |
 
-4. **Deploys → Trigger deploy** (after adding env vars)
+## 3. Stripe (optional polish)
 
----
+Dashboard → **Settings → Business details** → set business name to **Harbor Song Collective** so receipts and checkout show the studio name.
 
-## Step 3 — Get order emails
+## 4. Share
 
-Stripe automatically emails **you** (account owner) on each payment.
+Use your Netlify URL (e.g. `https://harborsongcollective.netlify.app`) in bios, posts, and ads. Custom domain is optional later.
 
-To see order details (occasion, recipient, notes):
-- Stripe Dashboard → **Payments** → click payment → **Metadata**
+## Local preview
 
-Optional: Settings → **Notifications** → enable payment emails.
-
----
-
-## Step 4 — Test before going live
-
-1. Use Stripe **test keys** first (`sk_test_`, test price IDs)
-2. Netlify → open your site URL
-3. Fill form → pay with test card `4242 4242 4242 4242`
-4. Confirm success page + payment in Stripe
-
-Switch env vars to **live** keys when ready.
-
----
-
-## Step 5 — Share your link
-
-Your live URL looks like: `https://your-name.netlify.app`
-
-Add custom domain in Netlify if you have one.
-
----
-
-## Local preview (optional)
-
-```bash
+```powershell
 cd C:\ABLE\SongOrderPage
-npm install -g netlify-cli
-cd netlify/functions && npm install && cd ../..
-netlify dev
+npx serve .
 ```
 
-Set env vars in `.env` file (see `.env.example`).
-
----
-
-## Keys from Able vault
-
-In Able (vault unlocked):
-- `get stripe secret from vault`
-- `get stripe publishable from vault`
-
-Store in vault as:
-- Category **credentials** or **ai_keys**
-- Labels: `stripe secret key`, `stripe publishable key`
-
-**Never** commit secret keys to git.
+Checkout requires the Netlify function in production (or `netlify dev` locally).
