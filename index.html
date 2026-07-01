@@ -212,7 +212,7 @@
 
       try {
         const fnUrl = (window.SONG_CONFIG && window.SONG_CONFIG.checkoutFunctionUrl)
-          || '/.netlify/functions/create-checkout';
+          || 'https://api.uable.store/api/songs/checkout';
         const res = await fetch(fnUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
