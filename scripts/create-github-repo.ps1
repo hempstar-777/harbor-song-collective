@@ -22,6 +22,9 @@ try {
 }
 
 if (-not $viewOk) {
+    if (git remote get-url origin 2>$null) {
+        git remote remove origin
+    }
     gh repo create $repo --public --source=. --remote=origin --description "Harbor Song Collective - custom song commissions"
     if ($LASTEXITCODE -ne 0) { exit 1 }
 } else {
