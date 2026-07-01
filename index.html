@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Song Order — BARAYAHU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080808;
+      --card: #121212;
+      --border: #2a2a2a;
+      --gold: #f5c518;
+      --gold-dim: rgba(245, 197, 24, 0.15);
+      --text: #f2f2f2;
+      --muted: #888;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+    }
+    .wrap { max-width: 560px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-dim);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(26px, 5vw, 34px); font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
+    .tiers { display: grid; gap: 12px; margin-bottom: 28px; }
+    .tier {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 12px;
+      align-items: center;
+    }
+    .tier:hover { border-color: #444; }
+    .tier.selected { border-color: var(--gold); background: var(--gold-dim); }
+    .tier-name { font-weight: 700; font-size: 16px; }
+    .tier-desc { grid-column: 1; color: var(--muted); font-size: 13px; }
+    .tier-price { font-size: 26px; font-weight: 800; color: var(--gold); }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #aaa;
+      letter-spacing: 0.5px;
+      margin: 18px 0 8px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 15px;
+      padding: 14px 16px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { min-height: 88px; resize: vertical; }
+    .btn {
+      width: 100%;
+      margin-top: 24px;
+      background: var(--gold);
+      color: #0a0a0a;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 17px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .note { text-align: center; color: #555; font-size: 12px; margin-top: 14px; }
+    .err { color: #ff6b6b; font-size: 13px; margin-top: 10px; display: none; }
+    .success { display: none; text-align: center; padding: 40px 0; }
+    .success h2 { font-size: 24px; margin: 16px 0 10px; }
+    .success p { color: var(--muted); line-height: 1.6; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="mainCard">
+      <div id="orderForm">
+        <div class="badge">Custom Music</div>
+        <h1>Order a song made for your moment</h1>
+        <p class="sub">Birthday, wedding, hype track, or a full hit — pay securely, get your song by email within 24–48 hours.</p>
+
+        <div class="tiers">
+          <div class="tier selected" data-tier="event" data-label="$25 Event Song">
+            <span class="tier-name">Event Song</span>
+            <span class="tier-price">$25</span>
+            <span class="tier-desc">Birthday, anniversary, dedication, apology — one custom track.</span>
+          </div>
+          <div class="tier" data-tier="hit" data-label="$100 Hit">
+            <span class="tier-name">Full Hit / Banger</span>
+            <span class="tier-price">$100</span>
+            <span class="tier-desc">Premium production — chorus-ready, full energy, radio-style punch.</span>
+          </div>
+        </div>
+
+        <label>Occasion</label>
+        <select id="occasion">
+          <option value="">— Select —</option>
+          <option>Birthday</option>
+          <option>Wedding</option>
+          <option>Anniversary</option>
+          <option>Hype / Motivation</option>
+          <option>Dedication</option>
+          <option>Apology</option>
+          <option>Just because</option>
+          <option>Other</option>
+        </select>
+
+        <label>Who is this for?</label>
+        <input type="text" id="recipient" placeholder="e.g. My sister Maya, my team, myself…" />
+
+        <label>Mood &amp; details (names, inside jokes, vibe)</label>
+        <textarea id="notes" placeholder="Upbeat and loving — mention our trip to Miami…"></textarea>
+
+        <label>Your email (we send the finished song here)</label>
+        <input type="email" id="clientEmail" placeholder="you@email.com" required />
+
+        <div class="err" id="errorMsg"></div>
+        <button class="btn" id="payBtn" type="button">Pay $25 &amp; Order</button>
+        <p class="note">Secure checkout via Stripe · Questions? hempstar777@yahoo.ca</p>
+      </div>
+
+      <div class="success" id="successScreen">
+        <div style="font-size: 56px">🎵</div>
+        <h2>Payment received!</h2>
+        <p>Your custom song is in the queue.<br>Watch your inbox — delivery within <strong>24–48 hours</strong>.<br><br>Thank you.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    let selectedTier = 'event';
+    const tiers = document.querySelectorAll('.tier');
+    const payBtn = document.getElementById('payBtn');
+    const errorMsg = document.getElementById('errorMsg');
+
+    tiers.forEach(function (el) {
+      el.addEventListener('click', function () {
+        tiers.forEach(function (t) { t.classList.remove('selected'); });
+        el.classList.add('selected');
+        selectedTier = el.dataset.tier;
+        payBtn.textContent = selectedTier === 'hit' ? 'Pay $100 & Order' : 'Pay $25 & Order';
+      });
+    });
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.style.display = 'block';
+    }
+
+    async function handlePay() {
+      errorMsg.style.display = 'none';
+      const occasion = document.getElementById('occasion').value;
+      const recipient = document.getElementById('recipient').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+
+      if (!occasion || !recipient || !email) {
+        showError('Please fill in occasion, who it\'s for, and your email.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('Please enter a valid email address.');
+        return;
+      }
+
+      payBtn.disabled = true;
+      payBtn.textContent = 'Opening secure checkout…';
+
+      const payload = {
+        tier: selectedTier,
+        occasion,
+        recipient,
+        notes,
+        email,
+      };
+
+      try {
+        const fnUrl = (window.SONG_CONFIG && window.SONG_CONFIG.checkoutFunctionUrl)
+          || '/.netlify/functions/create-checkout';
+        const res = await fetch(fnUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.url) {
+          throw new Error(data.error || 'Checkout could not start. Check SETUP.md — Stripe keys must be configured.');
+        }
+        window.location.href = data.url;
+      } catch (e) {
+        payBtn.disabled = false;
+        payBtn.textContent = selectedTier === 'hit' ? 'Pay $100 & Order' : 'Pay $25 & Order';
+        showError(e.message || String(e));
+      }
+    }
+
+    payBtn.addEventListener('click', handlePay);
+
+    if (new URLSearchParams(window.location.search).get('success') === '1') {
+      document.getElementById('orderForm').style.display = 'none';
+      document.getElementById('successScreen').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
