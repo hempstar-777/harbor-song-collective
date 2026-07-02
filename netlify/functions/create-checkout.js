@@ -38,12 +38,24 @@ exports.handler = async (event) => {
     };
   }
 
-  const { tier, occasion, recipient, notes, email } = body;
+  const { tier, occasion, recipient, notes, email, language } = body;
+  const extraLanguage =
+    body.extraLanguage === true ||
+    body.extraLanguage === "true" ||
+    body.extraLanguage === 1;
+
   if (!occasion || !recipient || !email) {
     return {
       statusCode: 400,
       headers: cors,
       body: JSON.stringify({ error: "Missing required fields." }),
+    };
+  }
+  if (extraLanguage && !language) {
+    return {
+      statusCode: 400,
+      headers: cors,
+      body: JSON.stringify({ error: "Please select a second language." }),
     };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -55,21 +67,32 @@ exports.handler = async (event) => {
   }
 
   const isHit = tier === "hit";
-  const amount = isHit ? 10000 : 2500;
-  const productName = isHit ? "Studio Production" : "Moment Song";
+  let amount = isHit ? 10000 : 2500;
+  if (extraLanguage) amount += 500;
+
+  let productName = isHit ? "Studio Production" : "Moment Song";
+  if (extraLanguage && language) {
+    productName = `Moment Song (${language})`;
+  }
+
+  const descriptionParts = [`${occasion} for ${recipient}`, "One complete song"];
+  if (extraLanguage && language) {
+    descriptionParts.push(`Sung in ${language} — one track only`);
+  }
 
   const host =
     event.headers.origin ||
     (event.headers.referer || "").replace(/\/$/, "") ||
     process.env.URL ||
     process.env.DEPLOY_URL ||
-    "https://harborsongcollective.netlify.app";
+    "https://harbor-song-collective.netlify.app";
 
   const stripe = new Stripe(secret);
 
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      payment_method_types: ["card"],
       customer_email: email,
       line_items: [
         {
@@ -78,17 +101,20 @@ exports.handler = async (event) => {
             unit_amount: amount,
             product_data: {
               name: `Harbor Song Collective — ${productName}`,
-              description: `${occasion} for ${recipient}`.slice(0, 500),
+              description: descriptionParts.join(" · ").slice(0, 500),
             },
           },
           quantity: 1,
         },
       ],
       metadata: {
+        type: "custom_song",
         tier: tier || "event",
         occasion: String(occasion).slice(0, 200),
         recipient: String(recipient).slice(0, 200),
         notes: String(notes || "").slice(0, 500),
+        extra_language: extraLanguage ? "yes" : "no",
+        language: String(language || "").slice(0, 80),
         merchant: process.env.MERCHANT_EMAIL || "hempstar777@yahoo.ca",
       },
       success_url: `${host}/?success=1`,

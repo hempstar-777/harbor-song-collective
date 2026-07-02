@@ -2,41 +2,59 @@
 
 Custom song order page. Public brand: **Harbor Song Collective** (no personal names on the site).
 
+We produce the **complete song** — written, professionally sung, and delivered.
+
 ## Prices
 
 - **Moment Song** — $25  
 - **Studio Production** — $100  
 
-Order notifications go to your private merchant email (set in Netlify env only).
-
-## 1. GitHub
+## 1. Deploy
 
 ```powershell
-gh auth login
-powershell -ExecutionPolicy Bypass -File scripts/create-github-repo.ps1
+cd C:\ABLE\SongOrderPage
+npm install
+npx netlify-cli login
+.\deploy.bat
 ```
 
-## 2. Netlify
+## 2. Stripe webhook (order emails — one-time)
 
-```powershell
-npx netlify login
-powershell -ExecutionPolicy Bypass -File scripts/deploy-netlify.ps1
-```
+1. Stripe Dashboard → **Developers → Webhooks → Add endpoint**
+2. URL:
 
-Site settings → **Environment variables**:
+   `https://harbor-song-collective.netlify.app/.netlify/functions/stripe-webhook`
 
-| Variable | Value |
-|----------|--------|
-| `STRIPE_SECRET_KEY` | `sk_live_...` (server only) |
-| `MERCHANT_EMAIL` | your private inbox for order alerts |
+3. Event: **checkout.session.completed**
+4. Copy the **Signing secret** (`whsec_...`)
+5. Add to `C:\ABLE\api-uable-store\api-uable-store\.env`:
 
-## 3. Stripe (optional polish)
+   `STRIPE_WEBHOOK_SECRET=whsec_...`
 
-Dashboard → **Settings → Business details** → set business name to **Harbor Song Collective** so receipts and checkout show the studio name.
+6. Run `.\deploy.bat` again (pushes secret + redeploys functions)
 
-## 4. Share
+When a customer pays, you get an email with tier, occasion, recipient, story, and customer email. The customer gets a confirmation email too.
 
-Use your Netlify URL (e.g. `https://harborsongcollective.netlify.app`) in bios, posts, and ads. Custom domain is optional later.
+## 3. Env vars (set automatically by deploy script)
+
+| Variable | Purpose |
+|----------|---------|
+| `STRIPE_SECRET_KEY` | Checkout |
+| `STRIPE_WEBHOOK_SECRET` | Order email webhook |
+| `MERCHANT_EMAIL` | Your private inbox for new orders |
+| `BREVO_API_KEY` | Sends emails (from Apex `.env`) |
+| `BREVO_SENDER_NAME` | Harbor Song Collective |
+| `BREVO_SENDER_EMAIL` | Verified sender in Brevo |
+
+## 4. Stripe branding
+
+Dashboard → **Settings → Business details** → business name **Harbor Song Collective**
+
+## 5. Share
+
+Live URL: **https://harbor-song-collective.netlify.app**
+
+Promo copy: see `marketing/PROMO.md`
 
 ## Local preview
 
@@ -45,4 +63,4 @@ cd C:\ABLE\SongOrderPage
 npx serve .
 ```
 
-Checkout requires the Netlify function in production (or `netlify dev` locally).
+Checkout and webhooks require production Netlify (or `netlify dev` locally).

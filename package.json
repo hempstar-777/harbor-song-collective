@@ -1,0 +1,8 @@
+{
+  "name": "harbor-song-collective",
+  "private": true,
+  "description": "Harbor Song Collective order page",
+  "devDependencies": {
+    "netlify-cli": "^24.0.1"
+  }
+}

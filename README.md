@@ -8,7 +8,7 @@ No personal branding on the customer-facing site.
 Deploy to Netlify (recommended — neutral URL):
 
 ```
-https://harborsongcollective.netlify.app
+https://harbor-song-collective.netlify.app
 ```
 
 ## GitHub
@@ -20,8 +20,10 @@ powershell -ExecutionPolicy Bypass -File scripts/create-github-repo.ps1
 ## Netlify deploy
 
 ```powershell
-npx netlify login
-powershell -ExecutionPolicy Bypass -File scripts/deploy-netlify.ps1
+cd C:\ABLE\SongOrderPage
+npm install
+npx netlify-cli login
+powershell -ExecutionPolicy Bypass -File scripts\deploy-netlify.ps1
 ```
 
 Set in Netlify → Site settings → Environment variables:

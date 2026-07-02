@@ -1,0 +1,12 @@
+SITEMAP — paste ONLY this in Bing / Google (nothing else):
+
+sitemap.xml
+
+Full URL (if the form asks for a complete URL):
+
+https://harbor-song-collective.netlify.app/sitemap.xml
+
+NEVER paste C:\ABLE\ or any Windows folder path.
+
+Google Search Console: property must be harbor-song-collective.netlify.app
+(NOT uable.store — add a new property if needed)
